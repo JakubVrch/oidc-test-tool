@@ -1,13 +1,13 @@
 name: PR Quality Gates
-
+permissions:
+  contents: read
+  discussions: write
+  
 "on":
   pull_request:
     branches:
       - main
     types: [opened, synchronize, reopened, ready_for_review]
-
-permissions:
-  contents: read
 
 concurrency:
   group: pr-quality-${{ github.workflow }}-${{ github.ref }}

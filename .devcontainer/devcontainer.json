@@ -3,7 +3,7 @@
 {
   "name": "Node.js & TypeScript",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:26-trixie",
 
   // Features to add to the dev container. More info: https://containers.dev/features.
   // "features": {},
@@ -12,8 +12,8 @@
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  // Setup Corepack and install the Yarn version pinned by package.json.
-  "postCreateCommand": "npm -g uninstall yarn || true && mkdir -p $HOME/.local/bin && corepack enable --install-directory $HOME/.local/bin && corepack install",
+  // Node.js 26 requires a separate Corepack install to use the Yarn version pinned by package.json.
+  "postCreateCommand": "npm install --global --prefix \"$HOME/.local\" corepack && \"$HOME/.local/bin/corepack\" enable --install-directory \"$HOME/.local/bin\" yarn && \"$HOME/.local/bin/corepack\" install && mkdir -p \"$HOME/.codex\"",
 
   // Ensure user-level Corepack shims win over globally installed package managers.
   "remoteEnv": {
