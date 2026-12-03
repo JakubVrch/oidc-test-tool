@@ -218,7 +218,8 @@ describe("useTokenExchange", () => {
       resolveFetch = resolve;
     });
 
-    window.fetch = jest.fn().mockReturnValueOnce(pendingFetch);
+    const fetchMock = jest.fn().mockReturnValueOnce(pendingFetch);
+    window.fetch = fetchMock;
 
     const { result } = renderHook(() =>
       useTokenExchange({
@@ -244,7 +245,7 @@ describe("useTokenExchange", () => {
       });
     });
 
-    expect(window.fetch).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
 
     await act(async () => {
       resolveFetch?.({

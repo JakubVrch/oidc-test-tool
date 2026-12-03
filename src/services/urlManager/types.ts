@@ -14,8 +14,7 @@ export interface UrlParams {
   nonce?: string;
   prompt?: string;
   additionalParams?:
-    | ({ name?: string; value?: string } | undefined)[]
-    | undefined;
+    ({ name?: string; value?: string } | undefined)[] | undefined;
   pkceEnabled?: boolean;
   pkceMethod?: string;
   codeChallenge?: string;
